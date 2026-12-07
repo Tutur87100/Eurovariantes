@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EuroVariantes</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#0b1120;color:#f1f5f9}
+header{text-align:center;padding:35px 15px;background:linear-gradient(135deg,#10264d,#174e78)}
+h1{font-size:34px;margin:0;color:#ffd166}
+header p{color:#dbeafe}
+main{max-width:900px;margin:auto;padding:20px}
+.panel{background:#172235;border:1px solid #293950;border-radius:16px;padding:20px;margin-bottom:20px}
+label{display:block;margin:14px 0 7px;font-weight:bold}
+select,input{width:100%;padding:13px;border-radius:9px;border:1px solid #475569;background:#0f172a;color:white;font-size:16px}
+button{margin-top:18px;padding:13px;width:100%;border:0;border-radius:9px;background:#ffd166;color:#172033;font-weight:bold;font-size:16px}
+.card{background:#172235;border:1px solid #334155;padding:17px;border-radius:12px;margin:12px 0}
+.tag{color:#ffd166;font-weight:bold}
+.small{color:#aab8ca;font-size:13px}
+footer{text-align:center;padding:25px;color:#94a3b8}
+</style>
+</head>
+<body>
+<header>
+<h1>🪙 EuroVariantes</h1>
+<p>Explore les variantes et les curiosités des pièces en euros</p>
+</header>
+<main>
+<div class="panel">
+<h2>🔎 Rechercher une pièce</h2>
+<label>Valeur faciale</label>
+<select id="valeur">
+<option>1 centime</option><option>2 centimes</option>
+<option>5 centimes</option><option>10 centimes</option>
+<option>20 centimes</option><option>50 centimes</option>
+<option>1 euro</option><option>2 euros</option>
+</select>
+<label>Année</label>
+<select id="annee"></select>
+<label>Pays</label>
+<select id="pays">
+<option>Tous les pays</option><option>France</option>
+<option>Monaco</option><option>Vatican</option>
+<option>Saint-Marin</option><option>Allemagne</option>
+<option>Belgique</option><option>Espagne</option>
+<option>Italie</option><option>Luxembourg</option>
+<option>Autres pays</option>
+</select>
+<button onclick="rechercher()">Rechercher</button>
+</div>
+<div class="panel">
+<h2>Résultats</h2>
+<div id="resultats">
+<p>Choisis une valeur, une année et un pays puis lance ta recherche.</p>
+</div>
+</div>
+<div class="panel">
+<h3>💡 À savoir</h3>
+<p>Une pièce présentant une différence n'est pas forcément rare. Les erreurs de frappe authentiques, les tirages et l'état de conservation peuvent influencer sa valeur.</p>
+<p class="small">Les valeurs de collection doivent être vérifiées à partir de ventes réelles et d'une expertise numismatique.</p>
+</div>
+</main>
+<footer>EuroVariantes · Catalogue numismatique indépendant</footer>
+<script>
+const annee=document.getElementById("annee");
+for(let a=1999;a<=new Date().getFullYear();a++){
+let o=document.createElement("option");o.value=a;o.textContent=a;annee.appendChild(o);
+}
+function rechercher(){
+let v=document.getElementById("valeur").value;
+let a=annee.value;
+let p=document.getElementById("pays").value;
+document.getElementById("resultats").innerHTML=
+`<div class="card"><span class="tag">${v} · ${a} · ${p}</span>
+<h3>Recherche dans le catalogue</h3>
+<p>Les variantes documentées correspondant à cette sélection seront présentées ici.</p>
+<p class="small">Le catalogue de démonstration ne contient pas encore de base exhaustive. Attention aux annonces qui attribuent une grande valeur à de simples défauts d'usure.</p></div>`;
+}
+</script>
+</body>
+</html>
